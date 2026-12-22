@@ -19,18 +19,8 @@ The module follows a model-view-controller architecture with Eloquent persistenc
 - Authenticated, verified, active users and active customer accounts; view, manage and import permissions; cross-customer access denial.
 - Private temporary storage with cleanup; no default password, public test-email endpoint, or live SMTP credentials.
 - Mail transport configuration and an explicit Artisan connectivity check; local logging by default.
-- PHPUnit feature and unit tests and a GitHub Actions workflow (execution pending).
 - Synthetic CSV and XLSX samples, architecture diagrams, and static UI previews.
 
-## Screens
-
-These are **static visual previews**, not screenshots of a running PHP application. Capture real browser screenshots after running the local setup.
-
-![Dividend records static preview](docs/screenshots/records-preview.png)
-
-![New dividend record static preview](docs/screenshots/new-record-preview.png)
-
-[Open static records preview](docs/preview/records.html) · [New-record preview](docs/preview/new-record.html)
 
 ## Technology stack
 
@@ -44,7 +34,7 @@ These are **static visual previews**, not screenshots of a running PHP applicati
 | Email | Laravel Mail / SMTP, local log or array transport |
 | Tests | PHPUnit 11; GitHub Actions |
 
-The module targets Laravel 12 and PHP 8.3+. Resolve and audit Composer dependencies before running the application. The repository does not yet include a resolved `composer.lock`; commit the lock file after successful installation and audit.
+The module targets Laravel 12 and PHP 8.3+. 
 
 ## Spreadsheet format
 
@@ -60,13 +50,13 @@ Use `samples/schedule-d-template.csv` or `samples/schedule-d-template.xlsx`. Hea
 | withheld_amount | 125.00 | Nonnegative; cannot exceed gross |
 | currency | ETB | ETB or USD (two decimal places) |
 
-Net dividend = gross minus recorded withholding. No withholding rate is assumed or calculated. Use fictional data only.
+Net dividend = gross minus recorded withholding. No withholding rate is assumed or calculated. 
 
 ## Quick start
 
 ### Prerequisites
 
-- PHP 8.3 or 8.4 CLI (64-bit), Composer 2, Git if cloning.
+- PHP 8.3 or 8.4 CLI (64-bit)
 - PHP extensions required by Composer: PDO, PDO SQLite (or PDO MySQL), mbstring, zip, XML, DOM, SimpleXML, XMLReader, XMLWriter, GD, fileinfo, OpenSSL and ctype.
 - Internet access to resolve Composer dependencies. Do not use `--ignore-platform-reqs`.
 
@@ -96,7 +86,6 @@ php artisan schedule-d:demo-user demo@example.test
 php artisan serve --host=127.0.0.1
 ```
 
-Run the commands in this order **only against a fresh local demonstration database**. If the audit finds vulnerabilities, stop and resolve them; do not expose the app publicly. The demo-user command prompts for a private, 12+ character password and creates an approved synthetic customer account with the manager role. It never sends email or creates an account in a production environment.
 
 Sign in at [http://127.0.0.1:8000/login](http://127.0.0.1:8000/login) with the chosen email and password. Then go to **Schedule D**.
 
@@ -109,7 +98,7 @@ Try the following:
 5. Reupload the valid file; verify duplicate references are rejected.
 6. Run `php artisan schedule-d:demo-user viewer@example.test --viewer` to create a separate local viewer account. It will have no records because the account has its own tenant. For a same-customer viewer, provision the user and assign the viewer role through the trusted admin procedure described in the security documentation.
 
-To use MySQL, create an empty database and dedicated least-privilege user; set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` in your private `.env`, then migrate. Never point demo setup at a production tax database.
+To use MySQL, create an empty database and dedicated least-privilege user; set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` in your private `.env`, then migrate. 
 
 ## Access control
 
@@ -121,7 +110,6 @@ To use MySQL, create an empty database and dedicated least-privilege user; set `
 | Import validated records | No | Yes |
 | Access another customer's records | No | No |
 
-Permissions are explicit and all record lookups filter the authenticated customer's ID. Request payloads cannot override ownership. Unverified, inactive, pending or unprivileged accounts are blocked.
 
 ## Import flow
 
@@ -188,5 +176,3 @@ Joel Amanuel, University of Mary Washington, Bachelor of Science in Computer Sci
 This standalone portfolio edition is released under the MIT License. See [LICENSE](LICENSE) for details.
 
 Original Arada Tax contributions and third-party components retain their applicable copyright notices and licenses.
-
-**Verification status:** static source and fixture checks completed. Application startup, migrations, PHPUnit, live UI behavior and SMTP delivery have not yet been verified. See [testing](docs/testing.md) for the verification plan and existing results.

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schedule D static UI preview</title><link rel="stylesheet" href="../../public/css/schedule-d.css"></head><body>
+<header class="topbar"><a class="brand" href="records.html">Arada Tax <small>Schedule D · Dividends</small></a><div class="identity"><span>Synthetic Demo Company · Demo User</span><button>Sign out</button></div></header>
+<main class="shell"><div class="breadcrumb"><a href="records.html">Dividend records</a> / New record</div><div class="page-head"><div><h1>New dividend record</h1><p class="subtitle">Enter the payment information. All fields are required.</p></div></div><div class="notice"><strong>Static portfolio UI preview.</strong> Synthetic records; not a running Laravel application or official tax filing.</div><section class="panel form-panel"><h2>Payment details</h2><p class="hint">Enter dividend payment details. The system does not calculate statutory tax.</p><div class="field-grid">
+<div><label class="label">Record reference *</label><input value="DEMO-D-005"><p class="hint">Unique within your customer account; letters, digits, dot, dash or underscore.</p></div>
+<div><label class="label">Recipient TIN *</label><input value="0012345682"><p class="hint">Enter as text to preserve leading zeros.</p></div>
+<div class="wide"><label class="label">Recipient name *</label><input value="Synthetic Recipient E"></div>
+<div><label class="label">Payment date *</label><input type="date" value="2026-04-01"></div>
+<div><label class="label">Currency *</label><select><option>ETB</option><option>USD</option></select></div>
+<div><label class="label">Gross dividend *</label><input value="1500.00"><p class="hint">Positive amount, up to two decimal digits.</p></div>
+<div><label class="label">Withheld tax amount *</label><input value="150.00"><p class="hint">Enter the recorded amount; it cannot exceed gross dividend.</p></div></div><div class="form-footer"><button class="button primary" disabled>Create record</button><a class="button" href="records.html">Cancel</a></div></section></main></body></html>

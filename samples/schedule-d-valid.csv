@@ -1,0 +1,5 @@
+reference,recipient_tin,recipient_name,payment_date,gross_amount,withheld_amount,currency
+DEMO-D-001,0012345678,Synthetic Recipient A,2026-01-15,1250.00,125.00,ETB
+DEMO-D-002,0012345679,Synthetic Recipient B,2026-02-20,800.00,0.00,ETB
+DEMO-D-003,0012345680,Synthetic Recipient C,2026-03-05,550.50,55.05,USD
+DEMO-D-004,0012345681,Synthetic Recipient D,2026-03-22,2100.00,210.00,ETB

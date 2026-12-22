@@ -1,0 +1,25 @@
+name: Schedule D checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, zip, gd, dom, xml, simplexml, xmlreader, xmlwriter, pdo_sqlite, fileinfo
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer audit --locked
+      - run: find app routes database tests config bootstrap -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test

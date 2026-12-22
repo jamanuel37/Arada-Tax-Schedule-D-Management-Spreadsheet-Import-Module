@@ -1,0 +1,3 @@
+reference,recipient_tin,recipient_name,payment_date,gross_amount,withheld_amount,currency
+DEMO-BAD-001,0012345678,Synthetic Recipient A,2026-01-15,100.00,150.00,ETB
+DEMO-BAD-002,invalid,Synthetic Recipient B,2026-02-30,100.000,0,XYZ
